@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form action="{{ url_for('unlock_door') }}" method="POST">
+    <input type="radio" name="door_no" value="1" id="door_1">
+    <label for="door_1">1</label>
+    <input type="radio" name="door_no" value="2" id="door_2">
+    <label for="door_2">2</label>
+    <button type="submit">
+        unlock door
+    </button>
+</form>
+
+<form action="{{ url_for('get_devices') }}">
+    <button type="submit">Get Device List</button>
+</form>
+
+{% if devices %}
+    {% for device in devices %}
+        {{ device }}
+    {% endfor %}
+{% endif %}
+</body>
+</html>
